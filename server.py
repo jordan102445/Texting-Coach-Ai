@@ -9,7 +9,7 @@ import ollama
 
 app = FastAPI()
 app.add_middleware(GZipMiddleware, minimum_size=500)
-app.mount("/static", StaticFiles(directory="."), name="static")
+app.mount("/static", StaticFiles(directory="static"), name="static")
 
 MAX_CONTEXT_CHARS = 4800
 
@@ -198,3 +198,4 @@ Conversation:
             )
 
     return StreamingResponse(stream_chat(), media_type="text/plain")
+

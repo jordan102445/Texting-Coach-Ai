@@ -7,7 +7,6 @@ const CORE_ASSETS = [
   "/manifest.webmanifest",
   "/static/js/helpers.js",
   "/static/js/app.js",
-  "/static/manifest.webmanifest",
   "/static/icons/icon-192.png",
   "/static/icons/icon-512.png",
   "/favicon.ico"
@@ -80,3 +79,4 @@ async function networkReplyWithFallback(request) {
     });
   }
 }
+
