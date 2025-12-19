@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6c63ff">
+  <title>Texting Coach - Offline</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #0f1425;
+      --card: rgba(15, 20, 37, 0.82);
+      --text: #e8edff;
+      --muted: #9fb2d9;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 20% 20%, #0f1425 0, #11182d 35%, #0d1b34 100%);
+      color: var(--text);
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+    .card {
+      max-width: 520px;
+      margin: 20px;
+      padding: 24px;
+      background: var(--card);
+      border: 1px solid rgba(159, 178, 217, 0.2);
+      border-radius: 16px;
+      text-align: center;
+    }
+    h1 { margin: 0 0 8px; font-size: 22px; }
+    p { margin: 0; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>You are offline</h1>
+    <p>Reconnect to the internet to continue using Texting Coach.</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,216 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6c63ff">
+  <meta name="description" content="Texting Coach helps you craft smooth replies with tone and persona controls.">
+  <title>Texting Coach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" as="style" onload="this.rel='stylesheet'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  </noscript>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+  <link rel="preload" href="/static/icons/icon-192.png" as="image">
+  <link rel="preload" href="/static/style.css" as="style" onload="this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/static/style.css"></noscript>
+  <style>
+    /* Critical fold styles for faster paint */
+    :root { --bg: radial-gradient(circle at 20% 20%, #f5f2ff 0, #e9f3ff 25%, #eef6ff 50%, #f7f8ff 100%); --text: #1c2340; --muted: #4a5476; --radius: 18px; }
+    [data-theme="dark"] { --bg: radial-gradient(circle at 20% 20%, #0f1425 0, #11182d 25%, #0f1a33 50%, #0d1b34 100%); --text: #e8edff; --muted: #9fb2d9; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; background:var(--bg); color:var(--text); font-family:"Space Grotesk","Segoe UI","Helvetica Neue",sans-serif; }
+    .shell { width:min(960px,100%); display:grid; gap:16px; grid-template-columns:1fr; }
+    .hero { text-align:center; display:grid; gap:8px; }
+    h1 { margin:0; font-size:clamp(26px,3.6vw,34px); letter-spacing:-0.6px; }
+    .subtitle { margin:0; color:var(--muted); font-size:15px; }
+    .card { background:rgba(255,255,255,0.82); border:1px solid rgba(64,79,139,0.12); border-radius:var(--radius); padding:20px; display:grid; gap:14px; }
+    button { cursor:pointer; font-family:inherit; }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <h1>Texting Coach</h1>
+      <p class="subtitle">Paste your chat, pick the tone, and get a smooth reply that keeps the conversation flowing.</p>
+      <div class="install-note" id="installNote" hidden></div>
+      <div class="theme-toggle">
+        <span class="muted small">Theme</span>
+        <button class="ghost small" type="button" id="themeBtn">System</button>
+        <label class="checkbox compact">
+          <input type="checkbox" id="highContrast">
+          <span>High contrast</span>
+        </label>
+      </div>
+    </header>
+
+    <section class="card">
+      <div>
+        <label for="context">Conversation</label>
+        <textarea id="context" rows="8" placeholder="Paste the chat you want help replying to..."></textarea>
+        <p class="help">Tip: include the latest messages for more tailored suggestions.</p>
+      </div>
+
+      <div class="row controls">
+        <div>
+          <label for="tone">Tone</label>
+          <select id="tone">
+            <option>calm</option>
+            <option>cute</option>
+            <option>funny</option>
+            <option>flirty</option>
+            <option value="custom">custom</option>
+          </select>
+          <input id="customTone" class="custom-tone" type="text" placeholder="e.g., playful but sincere" aria-label="Custom tone" hidden>
+        </div>
+        <div>
+          <label for="presetSelect">Tone presets</label>
+          <select id="presetSelect">
+            <option value="">Select preset</option>
+          </select>
+          <div class="preset-row">
+            <input id="presetName" class="textish" type="text" placeholder="Save current tone">
+            <button id="savePreset" class="ghost small" type="button">Save</button>
+          </div>
+        </div>
+        <div>
+          <label for="toneBias">Tone bias</label>
+          <input id="toneBias" type="range" min="-2" max="2" step="0.5" value="0">
+          <span class="muted small" id="toneBiasValue">neutral</span>
+        </div>
+        <div>
+          <label for="lengthControl">Length</label>
+          <select id="lengthControl">
+            <option value="">balanced</option>
+            <option value="shorter">shorter</option>
+            <option value="longer">longer</option>
+          </select>
+        </div>
+        <label class="checkbox">
+          <input type="checkbox" id="emojiToggle">
+          <span>Add emoji</span>
+        </label>
+        <div>
+          <label for="persona">Persona</label>
+          <input id="persona" type="text" placeholder="e.g., supportive friend" class="textish">
+        </div>
+        <div>
+          <label for="userName">Your name (optional)</label>
+          <input id="userName" type="text" placeholder="e.g., Alex" class="textish">
+        </div>
+        <div>
+          <label for="profileSelect">Profile</label>
+          <select id="profileSelect">
+            <option value="">Select profile</option>
+          </select>
+          <div class="preset-row">
+            <input id="profileName" class="textish" type="text" placeholder="Save profile name">
+            <button id="saveProfile" class="ghost small" type="button">Save</button>
+          </div>
+        </div>
+        <div class="toggle-group full-row">
+          <span class="muted small">Safety</span>
+          <label class="checkbox">
+            <input type="checkbox" id="safeMode">
+            <span>Safe mode</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" id="workSafe">
+            <span>Work-safe</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" id="kidsSafe">
+            <span>Kids-safe</span>
+          </label>
+        </div>
+        <label class="checkbox">
+          <input type="checkbox" id="noMarkdown">
+          <span>No markdown</span>
+        </label>
+        <button id="submit">Help me reply</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="status-line">
+        <div class="status" role="status" aria-live="polite">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="statusText">Ready to craft your reply</span>
+          <button id="retry" class="ghost" type="button" hidden>Retry</button>
+        </div>
+        <button id="copy" class="ghost small" type="button" disabled>Copy</button>
+      </div>
+      <div class="progress-line" id="progressLine" hidden></div>
+      <div class="skeleton" id="outputSkeleton" hidden></div>
+      <pre class="output" id="out" aria-live="polite" tabindex="0"></pre>
+      <div class="actions">
+        <div class="muted small" id="elapsed">00:00</div>
+        <div class="action-buttons">
+          <button class="ghost small" type="button" id="rephraseBtn">Rephrase</button>
+          <button class="ghost small" type="button" id="shorterBtn">Shorter</button>
+          <button class="ghost small" type="button" id="longerBtn">Longer</button>
+          <button class="ghost small" type="button" id="regenBtn">Regenerate</button>
+          <button class="ghost small" type="button" id="warmerBtn">Warmer</button>
+          <button class="ghost small" type="button" id="directBtn">Direct</button>
+          <button class="ghost small" type="button" id="playfulBtn">Playful</button>
+          <button class="ghost small" type="button" id="conciseBtn">Concise</button>
+          <button class="ghost small danger" type="button" id="reportBtn">Report</button>
+          <button class="ghost small" type="button" id="shareBtn">Share</button>
+          <button class="ghost small" type="button" id="saveBtn">Save</button>
+          <button class="ghost small" type="button" id="thumbUp">Thumbs up</button>
+          <button class="ghost small" type="button" id="thumbDown">Thumbs down</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card history">
+      <div class="history-head">
+        <div>
+          <strong>Recent replies</strong>
+          <p class="muted small">Tap to reuse and tweak.</p>
+        </div>
+        <button class="ghost small" type="button" id="clearHistory">Clear</button>
+      </div>
+      <div class="history-filters">
+        <input id="historySearch" class="textish small-input" type="text" placeholder="Search history">
+        <label class="checkbox">
+          <input type="checkbox" id="showPinned">
+          <span>Pinned only</span>
+        </label>
+        <button class="ghost small" type="button" id="exportJson">Export JSON</button>
+        <button class="ghost small" type="button" id="exportTxt">Export TXT</button>
+      </div>
+      <div class="stats" id="stats">
+        <span id="statRequests">0 requests</span>
+        <span id="statAvg">avg 0s</span>
+        <span id="statLast">last 0s</span>
+      </div>
+      <div id="historyList" class="history-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <div id="clientConsole" class="console" hidden>
+    <div class="console-head">
+      <strong>Client console</strong>
+      <button class="ghost small" type="button" id="consoleClear">Clear</button>
+      <button class="ghost small" type="button" id="consoleClose">Hide</button>
+    </div>
+    <pre id="consoleBody"></pre>
+  </div>
+
+  <script defer src="/static/js/helpers.js"></script>
+  <script defer src="/static/js/app.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
