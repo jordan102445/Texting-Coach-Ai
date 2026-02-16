@@ -14,14 +14,14 @@
 }
 
 [data-theme="dark"] {
-  --bg: radial-gradient(circle at 20% 20%, #0f1425 0, #11182d 25%, #0f1a33 50%, #0d1b34 100%);
-  --card: #111a2f;
-  --shadow: 0 15px 45px rgba(0, 0, 0, 0.45);
-  --border: rgba(255, 255, 255, 0.24);
-  --text: #f9fbff;
-  --muted: #dbe5ff;
-  --accent: linear-gradient(120deg, #a4b8ff, #6ad7ff);
-  --accent-strong: #b7daff;
+  --bg: radial-gradient(circle at 18% 18%, #182238 0%, #111b2d 38%, #0d1728 68%, #0a1321 100%);
+  --card: rgba(18, 29, 47, 0.88);
+  --shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+  --border: rgba(170, 188, 220, 0.25);
+  --text: #eaf1ff;
+  --muted: #a9b8d4;
+  --accent: linear-gradient(120deg, #4f8cff, #33c3d8);
+  --accent-strong: #6ac2f3;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -120,17 +120,16 @@ select {
 [data-theme="dark"] textarea,
 [data-theme="dark"] select,
 [data-theme="dark"] .textish {
-  background: #0f1425;
-  color: #f8f9ff;
-  border-color: rgba(255, 255, 255, 0.16);
+  background: #0f1b2d;
+  color: #eaf1ff;
+  border-color: rgba(170, 188, 220, 0.26);
 }
 
 [data-theme="dark"] .help {
-  color: #ffffff !important;
-  opacity: 1 !important;
-  font-weight: 700;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
-  display: block;
+  color: var(--muted);
+  opacity: 1;
+  font-weight: 500;
+  text-shadow: none;
 }
 
 textarea:focus,
@@ -294,8 +293,8 @@ button:disabled {
 }
 
 [data-theme="dark"] .ghost {
-  color: #f9fbff;
-  border-color: rgba(255, 255, 255, 0.24);
+  color: #dbe7ff;
+  border-color: rgba(170, 188, 220, 0.35);
 }
 
 .ghost:hover {
@@ -339,8 +338,8 @@ button:disabled {
 }
 
 [data-theme="dark"] .history {
-  background: #141a2f;
-  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(18, 29, 47, 0.9);
+  border-color: rgba(170, 188, 220, 0.26);
   color: var(--text);
 }
 
@@ -350,7 +349,7 @@ button:disabled {
 }
 
 [data-theme="dark"] .history .muted {
-  color: #d5defc;
+  color: var(--muted);
 }
 
 .history-head {
@@ -361,7 +360,7 @@ button:disabled {
 
 [data-theme="dark"] .history-head strong,
 [data-theme="dark"] .history-head .muted {
-  color: #f8f9ff;
+  color: var(--text);
 }
 
 .history-list {
@@ -380,8 +379,8 @@ button:disabled {
 }
 
 [data-theme="dark"] .history-item {
-  background: #1b2340;
-  border-color: rgba(255, 255, 255, 0.16);
+  background: #12233a;
+  border-color: rgba(170, 188, 220, 0.24);
 }
 
 .history-meta {
@@ -399,7 +398,7 @@ button:disabled {
 }
 
 [data-theme="dark"] .history-snippet {
-  color: #f4f6ff;
+  color: #e6eeff;
 }
 
 .stats {
@@ -410,7 +409,7 @@ button:disabled {
 }
 
 [data-theme="dark"] .stats {
-  color: #d5defc;
+  color: var(--muted);
 }
 
 .progress-line {
@@ -517,8 +516,8 @@ button:disabled {
 }
 
 [data-theme="dark"] .custom-tone {
-  background: #0f1425;
-  color: #f8f9ff;
+  background: #0f1b2d;
+  color: #eaf1ff;
 }
 
 .history-filters {
