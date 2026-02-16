@@ -1,5 +1,6 @@
 from typing import Optional
 import traceback
+from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse, FileResponse, StreamingResponse, PlainTextResponse
@@ -9,9 +10,11 @@ from pydantic import BaseModel, field_validator
 
 import gemini
 
+BASE_DIR = Path(__file__).resolve().parent
+
 app = FastAPI()
 app.add_middleware(GZipMiddleware, minimum_size=500)
-app.mount("/static", StaticFiles(directory="static"), name="static")
+app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
 
 MAX_CONTEXT_CHARS = 4800
 
@@ -88,32 +91,32 @@ Safe:
 @app.get("/", response_class=HTMLResponse)
 def home():
     # serve your index.html from disk
-    with open("index.html", "r", encoding="utf-8") as f:
+    with open(BASE_DIR / "index.html", "r", encoding="utf-8") as f:
         return f.read()
 
 @app.get("/index.html", include_in_schema=False)
 def home_alias():
     # allow direct fetch of index.html (used by service worker precache)
-    return FileResponse("index.html", media_type="text/html")
+    return FileResponse(str(BASE_DIR / "index.html"), media_type="text/html")
 
 @app.get("/manifest.webmanifest", include_in_schema=False)
 def manifest():
     # serve PWA manifest with correct content type
-    return FileResponse("manifest.webmanifest", media_type="application/manifest+json")
+    return FileResponse(str(BASE_DIR / "manifest.webmanifest"), media_type="application/manifest+json")
 
 @app.get("/offline.html", include_in_schema=False)
 def offline_page():
-    return FileResponse("offline.html", media_type="text/html")
+    return FileResponse(str(BASE_DIR / "offline.html"), media_type="text/html")
 
 @app.get("/sw.js", include_in_schema=False)
 def service_worker():
     # service worker must be served from the root scope
-    return FileResponse("sw.js", media_type="application/javascript")
+    return FileResponse(str(BASE_DIR / "sw.js"), media_type="application/javascript")
 
 @app.get("/favicon.ico", include_in_schema=False)
 def favicon():
     # serve a small icon for browser tab/install prompts
-    return FileResponse("favicon.ico", media_type="image/x-icon")
+    return FileResponse(str(BASE_DIR / "favicon.ico"), media_type="image/x-icon")
 
 @app.get("/health", include_in_schema=False)
 def health():
