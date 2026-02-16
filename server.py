@@ -1,11 +1,13 @@
 from typing import Optional
+import traceback
 
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import HTMLResponse, FileResponse, StreamingResponse, JSONResponse
+from fastapi import FastAPI
+from fastapi.responses import HTMLResponse, FileResponse, StreamingResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.gzip import GZipMiddleware
 from pydantic import BaseModel, field_validator
-import ollama
+
+import gemini
 
 app = FastAPI()
 app.add_middleware(GZipMiddleware, minimum_size=500)
@@ -30,8 +32,6 @@ class Req(BaseModel):
     no_markdown: bool = False
     work_safe: bool = False
     kids_safe: bool = False
-    tone_bias: Optional[float] = None  # -2 to 2
-    no_markdown: bool = False
 
     @field_validator("context")
     @classmethod
@@ -74,9 +74,9 @@ async def add_security_headers(request, call_next):
     )
     return response
 
-SYSTEM = """You are a Texting Coach assistant.
+SYSTEM = """You are a ChatFlux assistant.
 Rules:
-- Keep it natural, short, respectful (1–2 sentences each).
+- Keep it natural, short, respectful (1-2 sentences each).
 - No manipulation, pressure, insults, or creepy lines.
 Output exactly 4 options with labels:
 Best:
@@ -118,12 +118,9 @@ def favicon():
 @app.get("/health", include_in_schema=False)
 def health():
     # lightweight availability check
-    try:
-        models = ollama.list()
-        available = any((m.get("name") or "").startswith("llama3.1") for m in models.get("models", []))
-        return {"status": "ok", "model": "llama3.1", "available": available}
-    except Exception:
-        return {"status": "degraded", "model": "llama3.1", "available": False}
+    available = gemini.has_api_key()
+    status = "ok" if available else "degraded"
+    return {"status": status, "model": gemini.MODEL_NAME, "available": available}
 
 @app.post("/report", include_in_schema=False)
 def report_issue(body: ReportReq):
@@ -178,24 +175,15 @@ Goal: {req.goal}
 Conversation:
 {req.context}
 """
-    def stream_chat():
-        try:
-            for chunk in ollama.chat(
-                model="llama3.1",
-                messages=[{"role": "user", "content": prompt}],
-                stream=True,
-            ):
-                content = chunk["message"]["content"]
-                if content:
-                    yield content
-        except Exception:
-            # Offline mock mode
-            yield (
-                "Best: Sounds good! Want to share one highlight from your day?\n"
-                "Alt: Nice! How did it go for you?\n"
-                "Bold: Love that—what made it feel best?\n"
-                "Safe: Glad to hear that. Anything else happen?"
-            )
 
-    return StreamingResponse(stream_chat(), media_type="text/plain")
+    try:
+        text = gemini.generate_reply(prompt=prompt)
+    except ValueError as e:
+        return PlainTextResponse(str(e), status_code=400)
+    except RuntimeError as e:
+        return PlainTextResponse(str(e), status_code=500)
+    except Exception:
+        traceback.print_exc()
+        return PlainTextResponse("Gemini request failed. Check server logs.", status_code=502)
 
+    return StreamingResponse(iter([text]), media_type="text/plain")

@@ -499,7 +499,7 @@
       if (!text) return;
       if (navigator.share) {
         try {
-          await navigator.share({ title: "Texting Coach reply", text });
+          await navigator.share({ title: "ChatFlux reply", text });
           return;
         } catch (e) {
           Helpers.appendConsole(consoleBody, `Share failed: ${e}`);
@@ -516,7 +516,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `texting-coach-${Date.now()}.txt`;
+      a.download = `chatflux-${Date.now()}.txt`;
       a.click();
       URL.revokeObjectURL(url);
       Helpers.showToast(toast, "Saved as note.");

@@ -1,9 +1,9 @@
-import ollama
+from gemini import generate_reply as gemini_generate
 
 
-SYSTEM_RULES = """You are a Texting Coach assistant.
+SYSTEM_RULES = """You are a ChatFlux assistant.
 Rules:
-- Keep it natural, short, and human (1ƒ?"2 sentences each).
+- Keep it natural, short, and human (1-2 sentences each).
 - No manipulation, guilt, pressure, insults, or creepy lines.
 - Respect consent and boundaries.
 - Do not invent facts not in the chat.
@@ -27,8 +27,4 @@ Conversation (most recent at the end):
 
 What should the user send next?
 """
-    resp = ollama.chat(
-        model="llama3.1",
-        messages=[{"role": "user", "content": prompt}],
-    )
-    return resp["message"]["content"]
+    return gemini_generate(prompt=prompt)
